@@ -3,7 +3,7 @@ Everything you need to know is already commented out and explained.
 
 > Use UTF-8 encoding. Use Notepad++ or Visual Studio Code are strongly recommended.
 
-### [config.yml](https://github.com/M0diis/VenturaCalendar/blob/master/src/main/resources/config.yml)
+### [BaseConfig.yml](https://github.com/M0diis/VenturaCalendar/blob/master/src/main/resources/BaseConfig.yml)
 
 This is the main configuration file. You can control all settings within this file, and it will automatically be updated when you install a newer version of this plugin.
 
