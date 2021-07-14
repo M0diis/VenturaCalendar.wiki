@@ -21,6 +21,7 @@ The files will be located in the `/server_directory/plugins/VenturaCalendar/` di
 #    venturacalendar.command.venturacalendar - Permission to the base command
 #    venturacalendar.command.reload - Permission to the reload the config
 #    venturacalendar.command.calendar - Permission to the calendar command
+#    venturacalendar.command.changetime - Permission to the add/subtract time, set starting year
 #
 #  Placeholders:
 #    - %tick%      - displays the current tick.
@@ -40,6 +41,19 @@ The files will be located in the `/server_directory/plugins/VenturaCalendar/` di
 # fade-in, stay and fade-out are defined in ticks
 # 20 ticks = 1 second
 #
+# If redeemable months are disabled, you will be able to redeem
+# on all days and months.
+#
+# The defined days are inclusive.
+rewards:
+  enabled: true
+  timesystem: "default"
+  commands:
+    - '[CONSOLE] give %player% diamond 1'
+  #  - '[PLAYER] this will be executed by player'
+  redeemable-months:
+    enabled: true
+    January: "10-20"
 new-day:
   message:
     enabled: true
@@ -49,12 +63,13 @@ new-day:
   title:
     enabled: true
     text: 'A new day arises'
-    subtitle: '%day% %month% %year%'
+    subtitle: '%year%-%month%-%day%'
     fade-in: 20
     stay: 60
     fade-out: 20
 messages:
   prefix: "&a&lVenturaCalendar &2» &a"
+  redeemed: "&cYou have already redeemed your daily reward."
   unknown-command: '&4Unknown command! Try /calendar &c<timesystem>'
   player-only: 'Calendar cannot be opened in the console.'
   no-permission: '&4You do not have permission to do that!'
@@ -133,8 +148,9 @@ This config is used to configure the timesystems, time, such as seconds, hours, 
 ## by M0dii
 #
 # Here you can set-up different time-systems
+#
 # The timesystem time will be used by specified world name
-# If it is set to "current" it will take the current world the player is in
+# If set to "current" it will use the current world the player is in
 #
 Time-Systems:
   default:
