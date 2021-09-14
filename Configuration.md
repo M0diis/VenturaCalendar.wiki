@@ -53,7 +53,7 @@ rewards:
   #  - '[PLAYER] this will be executed by player'
   redeemable-months:
     enabled: true
-    January: "10-20"
+    January: "10-20" # If you want only one day, do ex. "1-1"
 new-day:
   message:
     enabled: true
