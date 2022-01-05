@@ -187,7 +187,7 @@ time-systems:
     # it will use this value as starting year.
     starting-year: 0
     days:
-     - 'Monday'
+      - 'Monday'
       - 'Tuesday'
       - 'Wednesday'
       - 'Thursday'
