@@ -1,6 +1,33 @@
 Configuration is straight forward. 
 Everything you need to know is already commented out and explained.
 
+Permissions:
+- venturacalendar.command.venturacalendar - Permission to the base command
+- venturacalendar.command.reload - Permission to the reload the config
+- venturacalendar.command.calendar - Permission to the calendar command
+- venturacalendar.command.changetime - Permission to the add/subtract time, set starting year
+
+Placeholders:
+- %tick%      - displays the current tick.
+- %second%    - displays the current second.
+- %minute%    - displays the current minute.
+- %hour%      - displays the current hour.
+- %day%       - displays the day of the item.
+- %week%      - displays the week of the item.
+- %month%     - displays the current month.
+- %year%      - displays the current year.
+- %era%       - displays the current era.
+- %dayName%   - displays the name of the day.
+- %monthName% - displays the current month name.
+- %eraName%   - displays the current era name.
+
+IDs for block color/type ids you can find here:  
+http://minecraft.gamepedia.com/Data_values
+
+Formatting codes can be used with &\<code\>.
+You can find a list with all formatting codes here:  
+http://minecraft.gamepedia.com/Formatting_codes
+
 > Use UTF-8 encoding. Use Notepad++ or Visual Studio Code are strongly recommended.
 
 ### [BaseConfig.yml](https://github.com/M0diis/VenturaCalendar/blob/master/src/main/resources/BaseConfig.yml)
@@ -13,31 +40,10 @@ The files will be located in the `/server_directory/plugins/VenturaCalendar/` di
 ## VenturaCalendar
 ## by M0dii
 #
-#   Formatting codes can be used with &<code>.
-#   Here you will find a list with all formatting codes:
-#   http://minecraft.gamepedia.com/Formatting_codes
+# Formatting codes can be used with &<code>.
+# Here you will find a list with all formatting codes:
+# http://minecraft.gamepedia.com/Formatting_codes
 # 
-#  Permissions:
-#    venturacalendar.command.venturacalendar - Permission to the base command
-#    venturacalendar.command.reload - Permission to the reload the config
-#    venturacalendar.command.calendar - Permission to the calendar command
-#    venturacalendar.command.changetime - Permission to the add/subtract time, set starting year
-#
-#  Placeholders:
-#    - %tick%      - displays the current tick.
-#    - %second%    - displays the current second.
-#    - %minute%    - displays the current minute.
-#    - %hour%      - displays the current hour.
-#    - %day%       - displays the day of the item.
-#    - %week%      - displays the week of the item.
-#    - %month%     - displays the current month.
-#    - %year%      - displays the current year.
-#    - %era%       - displays the current era.
-#  
-#    - %dayName%   - displays the name of the day.
-#    - %monthName% - displays the current month name.
-#    - %eraName%   - displays the current era name.
-#
 # fade-in, stay and fade-out are defined in ticks
 # 20 ticks = 1 second
 #
@@ -84,27 +90,7 @@ This config is used to configure the appearance of the GUI.
 ```yaml
 ## VenturaCalendar
 ## by M0dii
-# 
-#   IDs for block color/type ids you can find here: http://minecraft.gamepedia.com/Data_values
-#   Formatting codes can be used with &<code>.
-#   Here you will find a list with all formatting codes:
-#   http://minecraft.gamepedia.com/Formatting_codes
-#     
-#  Placeholders:
-#    - %tick%      - displays the current tick.
-#    - %second%    - displays the current second.
-#    - %minute%    - displays the current minute.
-#    - %hour%      - displays the current hour.
-#    - %day%       - displays the day of the item.
-#    - %week%      - displays the week of the item.
-#    - %month%     - displays the current month.
-#    - %year%      - displays the current year.
-#    - %era%       - displays the current era.
-#
-#    - %dayName%   - displays the name of the day.
-#    - %monthName% - displays the current month name.
-#    - %eraName%   - displays the current era name.
-# 
+#  
 #  A list of all available block materials can be found here:
 #  https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html
 #  
@@ -143,24 +129,18 @@ items:
 
 This config is used to configure the timesystems, time, such as seconds, hours, days, weeks, etc.
 
+Here you can set up different time-systems.  
+The time-system time will be used by specified world name.  
+If set to "current" it will use the current world the player is in.
+
+If you want to use real-life calendar:
+- make sure the months and their days are equal to real life ones
+- set `starting-year: 1970`
+- set `ticks-per-second: 20`
+- set `seconds-per-minute: 60`
+- set `minutes-per-hour: 60`
+
 ```yaml
-### TimeConfig.yml
-## VenturaCalendar
-## by M0dii
-#
-# Here you can set up different time-systems.
-#
-# The time-system time will be used by specified world name.
-# If set to "current" it will use the current world the player is in.
-#
-# If you want to use real-life calendar:
-#
-# make sure the months and their days are equal to real life ones
-# set the starting year to 1970
-#
-# ticksPerSecond: 20
-# secondsPerMinute: 60
-# minutesPerHour: 60
 time-systems:
   default:
     world-name: 'world'
