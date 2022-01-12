@@ -28,6 +28,22 @@ Formatting codes can be used with &\<code\>.
 You can find a list with all formatting codes here:  
 http://minecraft.gamepedia.com/Formatting_codes
 
+In the commands section you can use the following actions:  
+- [MESSAGE] or [TEXT] -> this will send a direct message to the player.
+- [PLAYER] -> a command will be sent by the player.
+- [CONSOLE] or none -> a command will be sent by the console.
+- [TITLE] -> will show a title to a player. A more detailed usage below.
+- [SOUND] -> this will play a sound to the player.
+
+To display a title, you have a few different options:  
+([TITLE] \<title\>, \<subtitle\>, \<fade-in\>, \<stay\>, \<fade-out\>)
+1. '[TITLE] This is a title, This is a subtitle, 20, 60, 20'
+2. '[TITLE] This is a title with times, 20, 60, 20'
+3. '[TITLE] This is title, only with a subtitle'
+4. '[TITLE] This is only a title'
+
+If times are not defined - the default ones will be used. (20, 60, 20)
+
 > Use UTF-8 encoding. Use Notepad++ or Visual Studio Code are strongly recommended.
 
 ### [BaseConfig.yml](https://github.com/M0diis/VenturaCalendar/blob/master/src/main/resources/BaseConfig.yml)
