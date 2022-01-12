@@ -191,12 +191,6 @@ time-systems:
       - 'December, 31, Autumn'
       - 'January, 30, Winter'
     eras:
-      '1':
-        name: 'Bronze Age'
-        startYear: -3000
-        endYear: -1050
-      '2':
-        name: 'Iron Age'
-        startYear: -1049
-        endYear: -500
+      - 'Bronze Age, -3000, -1050'
+      - 'Iron Age, -1049, -500'
 ```
