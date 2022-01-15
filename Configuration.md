@@ -8,18 +8,20 @@ Permissions:
 - venturacalendar.command.changetime - Permission to the add/subtract time, set starting year
 
 Placeholders:
-- %tick%      - displays the current tick.
-- %second%    - displays the current second.
-- %minute%    - displays the current minute.
-- %hour%      - displays the current hour.
-- %day%       - displays the day of the item.
-- %week%      - displays the week of the item.
-- %month%     - displays the current month.
-- %year%      - displays the current year.
-- %era%       - displays the current era.
-- %dayName%   - displays the name of the day.
-- %monthName% - displays the current month name.
-- %eraName%   - displays the current era name.
+- %tick%             - displays the current tick.
+- %second%           - displays the current second.
+- %minute%           - displays the current minute.
+- %hour%             - displays the current hour.
+- %day%              - displays the day of the item.
+- %week%             - displays the week of the item.
+- %month%            - displays the current month.
+- %year%             - displays the current year.
+- %era%              - displays the current era.
+- %dayName%          - displays the name of the day.
+- %monthName%        - displays the current month name.
+- %eraName%          - displays the current era name.
+- %eventName%        - displays the name of the current event.
+- %eventDescription% - displays the description of the current event.
 
 IDs for block color/type ids you can find here:  
 http://minecraft.gamepedia.com/Data_values
@@ -53,18 +55,15 @@ This is the main configuration file. You can control all settings within this fi
 The files will be located in the `/server_directory/plugins/VenturaCalendar/` directory.
 
 ```yaml
-## VenturaCalendar
+# VenturaCalendar
 ## by M0dii
 #
-# Formatting codes can be used with &<code>.
-# Here you will find a list with all formatting codes:
-# http://minecraft.gamepedia.com/Formatting_codes
-# 
 # fade-in, stay and fade-out are defined in ticks
 # 20 ticks = 1 second
 #
 # If redeemable months are disabled, you will be able to redeem
 # on all days and months.
+# If you don't want to give any rewards - leave the commands empty.
 #
 # The defined days are inclusive.
 rewards:
@@ -72,16 +71,15 @@ rewards:
   timesystem: "default"
   commands:
     - '[CONSOLE] give %player% diamond 1'
-  #  - '[PLAYER] this will be executed by player'
   redeemable-months:
     enabled: true
-    January: "10-20" # If you want only one day, do ex. "1-1"
+    January: '1-7'
+action-bar:
+  enabled: true
+  text: '&a%dayName% &2| &a%hour%&2:&a%minute%&2:&a%second%'
 new-day:
-  message:
-    enabled: true
-    text:
-      - '&aGood morning everyone.'
-      - '&aToday is a new day.'
+  messages:
+    - '&aGood morning everyone.'
   title:
     enabled: true
     text: 'A new day arises'
@@ -89,17 +87,25 @@ new-day:
     fade-in: 20
     stay: 60
     fade-out: 20
+  # Remove [] if you want to define commands below.
+  commands: []
+  #  - '[PLAYER] this will be executed by player'
+  #  - '[CONSOLE] this will be executed by console'
+  #  - '[MESSAGE] this will send a message to the player'
 messages:
   prefix: "&a&lVenturaCalendar &2» &a"
   redeemed: "&cYou have already redeemed your daily reward."
-  unknown-command: '&4Unknown command! Try /calendar &c<timesystem>'
+  unknown-command: '&4Unknown command! Try /calendar.'
   player-only: 'Calendar cannot be opened in the console.'
   no-permission: '&4You do not have permission to do that!'
   unknown-timesystem: '&4Unknown timesystem!'
   config-reloaded: '&aConfig reloaded.'
+
+debug: false
+update-check: true
 ```
 
-### [CalendarConfig.yml](https://github.com/M0diis/VenturaCalendar/blob/master/src/main/resources/BaseConfig.yml)
+### [CalendarConfig.yml](https://github.com/M0diis/VenturaCalendar/blob/master/src/main/resources/CalendarConfig.yml)
 
 This config is used to configure the appearance of the GUI.
 
@@ -115,21 +121,33 @@ This config is used to configure the appearance of the GUI.
 #    'toggle' if you set this to false the item will not be displayed.
 #    'amount' The amount can also be a placeholder.
 #    'lore' if you remove this parameter there will be no lore displayed.
-#   You can also add it again. (Don't leave it there with no value it will cause errors)
 #
+#   You can also add it again. (Don't leave it there with no value it will cause errors)
 title: '%dayName%, %day%. %monthName% - %year%'
 size: 9
 items:
+  # Item display for current day.
   today:
     toggle: true
-    name: '&2%day%'
+    name: '&2%day% %eventName%'
     material: LIME_STAINED_GLASS_PANE
+    amount: '%day%'
+    # Example lore:
+    # lore:
+    #   - '&7Today is %dayName%.'
+    #   - '&7It is the %week% week of the %monthName%.'
+    lore:
+      - '&r%dayName%'
+  passed:
+    toggle: true
+    name: '&2%day% %eventName%'
+    material: WHITE_STAINED_GLASS_PANE
     amount: '%day%'
     lore:
       - '&r%dayName%'
-  day:
+  future:
     toggle: true
-    name: '&2%day%'
+    name: '&2%day% %eventName%'
     material: WHITE_STAINED_GLASS_PANE
     amount: '%day%'
     lore:
@@ -209,4 +227,32 @@ time-systems:
     eras:
       - 'Bronze Age, -3000, -1050'
       - 'Iron Age, -1049, -500'
+```
+
+### [Events.yml](https://github.com/M0diis/VenturaCalendar/blob/master/src/main/resources/Events.yml)
+
+This config is used to configure the events.
+To add another event, just add another section under `events` with your desired event.
+
+```yaml
+events:
+  new-year:
+    name: '&a| &2New Year''s day'
+    month: 'January'
+    days:
+      start: 1
+      end: 1
+    # This will appear in the lore of the event day.
+    description:
+      - "&6Happy new year!"
+    # Will override current days display
+    display-material:
+      current: GREEN_STAINED_GLASS_PANE
+      passed: RED_STAINED_GLASS_PANE
+      future: YELLOW_STAINED_GLASS_PANE
+    # Leave empty if you don't want to execute any commands:
+    # commands: []
+    commands:
+      - '[PLAYER] this will be executed by player'
+      - '[CONSOLE] this will be executed by console'
 ```
