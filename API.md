@@ -27,6 +27,32 @@ public void onCalendarClick(CalendarClickEvent event)
 {
     Player player = event.getPlayer();
     ItemStack item = event.getItem();
-    Calendar calendar = event.getCalendar(); // The GUI itself
+    Inventory inventory = event.getInventory();
+    Calendar calendar = event.getCalendar();
+}
+```
+#### [CalendarCloseEvent](https://github.com/M0diis/VenturaCalendar/blob/main/src/main/java/me/M0dii/venturacalendar/base/events/CalendarCloseEvent.java)
+Event is called when player closes the calendar.
+
+```java
+@EventHandler
+public void onCalendarClose(CalendarCloseEvent event)
+{
+    Player player = event.getPlayer();
+    Inventory inventory = event.getInventory();
+    Calendar calendar = event.getCalendar();
+}
+```
+
+#### [CalendarOpenEvent ](https://github.com/M0diis/VenturaCalendar/blob/main/src/main/java/me/M0dii/venturacalendar/base/events/CalendarOpenEvent .java)
+Event is called when player opens the calendar.
+
+```java
+@EventHandler
+public void onCalendarOpen(CalendarOpenEvent event)
+{
+    Player player = event.getPlayer();
+    Inventory inventory = event.getInventory();
+    Calendar calendar = event.getCalendar();
 }
 ```
