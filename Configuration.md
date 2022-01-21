@@ -1,13 +1,13 @@
 Configuration is straight forward. 
 Everything you need to know is already commented out and explained.
 
-Permissions:
+### Permissions
 - venturacalendar.command.venturacalendar - Permission to the base command
 - venturacalendar.command.reload - Permission to the reload the config
 - venturacalendar.command.calendar - Permission to the calendar command
 - venturacalendar.command.changetime - Permission to the add/subtract time, set starting year
 
-Placeholders:
+### Placeholders
 - %tick%             - displays the current tick.
 - %second%           - displays the current second.
 - %minute%           - displays the current minute.
