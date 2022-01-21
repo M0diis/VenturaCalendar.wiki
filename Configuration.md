@@ -98,7 +98,6 @@ messages:
   unknown-command: '&4Unknown command! Try /calendar.'
   player-only: 'Calendar cannot be opened in the console.'
   no-permission: '&4You do not have permission to do that!'
-  unknown-timesystem: '&4Unknown timesystem!'
   config-reloaded: '&aConfig reloaded.'
 
 debug: false
@@ -175,58 +174,59 @@ If you want to use real-life calendar:
 - set `minutes-per-hour: 60`
 
 ```yaml
-time-systems:
-  default:
-    world-name: 'world'
-    real-time:
-      enabled: false
-      # If set to false, real-time will use local machine time
-      use-time-zone: false
-      time-zone: 'Europe/Germany'
-    ticks-per-second: 20
-    seconds-per-minute: 5
-    minutes-per-hour: 10
-    hours-per-day: 24
-    days-per-week: 7
-    months-per-year: 12
-    # You can set the time offsets here.
-    # Example:
-    # If the world is new (time = 0), you can off-set the month by 1
-    # and the calendar will start from the second month as if one month has passed.
-    month-offset: 0
-    week-offset: 0
-    day-offset: 0
-    # If the world is not set to real-time, it will use this starting year.
-    # When the world is new, or you use /minecraft:time set 0,
-    # it will use this value as starting year.
-    starting-year: 0
-    days:
-      - 'Monday'
-      - 'Tuesday'
-      - 'Wednesday'
-      - 'Thursday'
-      - 'Friday'
-      - 'Saturday'
-      - 'Sunday'
-    months:
-   # The values are split by ', '
-    # - 'Month Name, Days, Season Name'
-      - 'January, 31, Winter'
-      - 'February, 28, Winter'
-      - 'March, 31, Winter'
-      - 'April, 30, Spring'
-      - 'May, 31, Spring'
-      - 'June, 30, Spring'
-      - 'July, 31, Summer'
-      - 'August, 31, Summer'
-      - 'September, 30, Summer'
-      - 'October, 31, Autumn'
-      - 'November, 30, Autumn'
-      - 'December, 31, Autumn'
-      - 'January, 30, Winter'
-    eras:
-      - 'Bronze Age, -3000, -1050'
-      - 'Iron Age, -1049, -500'
+main-time-system:
+  world-name: 'world'
+  real-time:
+    enabled: false
+    # If set to false, real-time will use local machine time
+    use-time-zone: false
+    time-zone: 'Europe/Germany'
+  ticks-per-second: 20
+  seconds-per-minute: 5
+  minutes-per-hour: 10
+  hours-per-day: 24
+  days-per-week: 7
+  months-per-year: 12
+  # You can set the time offsets here.
+  # Example:
+  # If the world is new (time = 0), you can off-set the month by 1
+  # and the calendar will start from the second month as if one month has passed.
+  month-offset: 0
+  week-offset: 0
+  day-offset: 0
+  # If the world is not set to real-time, it will use this starting year.
+  # When the world is new, or you use /minecraft:time set 0,
+  # it will use this value as starting year.
+  starting-year: 0
+  days:
+    - 'Monday'
+    - 'Tuesday'
+    - 'Wednesday'
+    - 'Thursday'
+    - 'Friday'
+    - 'Saturday'
+    - 'Sunday'
+  months:
+  # The values are split by ', '
+  # - 'Month Name, Days, Season Name'
+    - 'January, 31, Winter'
+    - 'February, 28, Winter'
+    - 'March, 31, Winter'
+    - 'April, 30, Spring'
+    - 'May, 31, Spring'
+    - 'June, 30, Spring'
+    - 'July, 31, Summer'
+    - 'August, 31, Summer'
+    - 'September, 30, Summer'
+    - 'October, 31, Autumn'
+    - 'November, 30, Autumn'
+    - 'December, 31, Autumn'
+    - 'January, 30, Winter'
+  eras:
+  # The values are split by ', '
+  # - 'Era Name, Start Year, End Year'
+    - 'Bronze Age, -3000, -1050'
+    - 'Iron Age, -1049, -500'
 ```
 
 ### [Events.yml](https://github.com/M0diis/VenturaCalendar/blob/master/src/main/resources/Events.yml)
@@ -237,11 +237,10 @@ To add another event, just add another section under `events` with your desired 
 ```yaml
 events:
   new-year:
+    # This will appear in the name of the display item.
     name: '&a| &2New Year''s day'
     month: 'January'
-    days:
-      start: 1
-      end: 1
+    day: 1
     # This will appear in the lore of the event day.
     description:
       - "&6Happy new year!"
@@ -255,4 +254,20 @@ events:
     commands:
       - '[PLAYER] this will be executed by player'
       - '[CONSOLE] this will be executed by console'
+  my-event:
+    name: '&a| &2Weekend'
+    month: 'Any'
+    # Or you can define multiple months:
+    # months:
+    # - 'January'
+    # - 'February'
+    # Event will be displayed on these specific days, on January
+    day-names:
+      - 'Friday'
+      - 'Saturday'
+      - 'Sunday'
+    description:
+      - "&6Weekend is here!"
+    display-material: LIGHT_BLUE_STAINED_GLASS_PANE
+    commands: []
 ```
