@@ -10,7 +10,6 @@ public void onEventDay(MonthEventDayEvent event)
  
 #### **NewDayEvent**  
 Event is called on every new day at 00:00.
-Code (Java):
 ```java
 @EventHandler
 public void onNewDay(NewDayEvent event)
