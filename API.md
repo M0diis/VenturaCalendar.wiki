@@ -1,7 +1,5 @@
 **MonthEventDayEvent**  
 Event is called when the new day (at 00:00) has some event scheduled on it.
-Code (Java):
-
 ```java
 @EventHandler
 public void onEventDay(MonthEventDayEvent event)
@@ -11,7 +9,7 @@ public void onEventDay(MonthEventDayEvent event)
 ```
  
 **NewDayEvent**  
-Event is called on every new day. (at 00:00)
+Event is called on every new day at 00:00.
 Code (Java):
 ```java
 @EventHandler
