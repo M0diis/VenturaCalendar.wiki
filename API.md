@@ -44,7 +44,7 @@ public void onCalendarClose(CalendarCloseEvent event)
 }
 ```
 
-#### [CalendarOpenEvent ](https://github.com/M0diis/VenturaCalendar/blob/main/src/main/java/me/M0dii/venturacalendar/base/events/CalendarOpenEvent .java)
+#### [CalendarOpenEvent](https://github.com/M0diis/VenturaCalendar/blob/main/src/main/java/me/M0dii/venturacalendar/base/events/CalendarOpenEvent.java)
 Event is called when player opens the calendar.
 
 ```java
