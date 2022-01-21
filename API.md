@@ -1,4 +1,4 @@
-#### **MonthEventDayEvent**  
+#### [MonthEventDayEvent](https://github.com/M0diis/VenturaCalendar/blob/main/src/main/java/me/M0dii/venturacalendar/base/events/MonthEventDayEvent.java)
 Event is called when the new day (at 00:00) has some event scheduled on it.
 ```java
 @EventHandler
@@ -8,7 +8,7 @@ public void onEventDay(MonthEventDayEvent event)
 }
 ```
  
-#### **NewDayEvent**  
+#### [NewDayEvent](https://github.com/M0diis/VenturaCalendar/blob/main/src/main/java/me/M0dii/venturacalendar/base/events/NewDayEvent.java)
 Event is called on every new day at 00:00.
 ```java
 @EventHandler
@@ -18,7 +18,7 @@ public void onNewDay(NewDayEvent event)
 }
 ```
 
-#### **CalendarClickEvent**  
+#### [CalendarClickEvent](https://github.com/M0diis/VenturaCalendar/blob/main/src/main/java/me/M0dii/venturacalendar/base/events/CalendarClickEvent.java)
 Event is called when player clicks on an item in the GUI.
 
 ```java
