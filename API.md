@@ -1,4 +1,4 @@
-**MonthEventDayEvent**  
+#### **MonthEventDayEvent**  
 Event is called when the new day (at 00:00) has some event scheduled on it.
 ```java
 @EventHandler
@@ -8,7 +8,7 @@ public void onEventDay(MonthEventDayEvent event)
 }
 ```
  
-**NewDayEvent**  
+#### **NewDayEvent**  
 Event is called on every new day at 00:00.
 Code (Java):
 ```java
@@ -19,7 +19,7 @@ public void onNewDay(NewDayEvent event)
 }
 ```
 
-**CalendarClickEvent**  
+#### **CalendarClickEvent**  
 Event is called when player clicks on an item in the GUI.
 
 ```java
