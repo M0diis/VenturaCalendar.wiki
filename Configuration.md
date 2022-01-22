@@ -8,6 +8,8 @@ Everything you need to know is already commented out and explained.
 - venturacalendar.command.changetime - Permission to the add/subtract time, set starting year
 
 ### Placeholders
+
+**Built-in Placeholders**
 - %tick%             - displays the current tick.
 - %second%           - displays the current second.
 - %minute%           - displays the current minute.
@@ -22,6 +24,31 @@ Everything you need to know is already commented out and explained.
 - %eraName%          - displays the current era name.
 - %eventName%        - displays the name of the current event.
 - %eventDescription% - displays the description of the current event.
+
+**PlaceholderAPI Placeholders**
+* %venturacalendar_month_<month-name>_season% - displays the season of specified month.
+* %venturacalendar_month_<month-name>_days% - displays the amount of days of the specified month.
+* %venturacalendar_event_<event-config-name>_start% - displays the starting day of the specified event.
+* %venturacalendar_event_<event-config-name>_end% - displays the end day of the specified event.
+* %venturacalendar_event_<event-config-name>_description% - displays the description of the specified event.
+* %venturacalendar_newday_message% - displays the new day message.
+* %venturacalendar_actionbar_message% - displays the actionbar message.
+* %venturacalendar_date_event_name% - displays the name of the event on the current day.
+* %venturacalendar_date_event_description% - displays the description of the event on the current day.
+* %venturacalendar_date_tick% - displays the current tick.
+* %venturacalendar_date_second% - displays the current second.
+* %venturacalendar_date_minute% - displays the current minute.
+* %venturacalendar_date_hour% - displays the current hour.
+* %venturacalendar_date_day% - displays the current day of the month.
+* %venturacalendar_date_day_name% - displays the name of the current day.
+* %venturacalendar_date_dayofweek% - displays the day number of the week.
+* %venturacalendar_date_week% - displays the number of the week.
+* %venturacalendar_date_month% - displays current month number.
+* %venturacalendar_date_month_name% - displays current month name.
+* %venturacalendar_date_season_name% - displays current season name.
+* %venturacalendar_date_year% - displays current year.
+* %venturacalendar_date_era% - displays current era.
+* %venturacalendar_date_era_name% - displays current era name.
 
 IDs for block color/type ids you can find here:  
 http://minecraft.gamepedia.com/Data_values
