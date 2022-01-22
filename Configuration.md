@@ -26,11 +26,11 @@ Everything you need to know is already commented out and explained.
 - %eventDescription% - displays the description of the current event.
 
 **PlaceholderAPI Placeholders**
-* %venturacalendar_month_<month-name>_season% - displays the season of specified month.
-* %venturacalendar_month_<month-name>_days% - displays the amount of days of the specified month.
-* %venturacalendar_event_<event-config-name>_start% - displays the starting day of the specified event.
-* %venturacalendar_event_<event-config-name>_end% - displays the end day of the specified event.
-* %venturacalendar_event_<event-config-name>_description% - displays the description of the specified event.
+* %venturacalendar_month_\<month-name\>_season% - displays the season of specified month.
+* %venturacalendar_month_\<month-name\>_days% - displays the amount of days of the specified month.
+* %venturacalendar_event_\<event-config-name\>_start% - displays the starting day of the specified event.
+* %venturacalendar_event_\<event-config-name\>_end% - displays the end day of the specified event.
+* %venturacalendar_event_\<event-config-name\>_description% - displays the description of the specified event.
 * %venturacalendar_newday_message% - displays the new day message.
 * %venturacalendar_actionbar_message% - displays the actionbar message.
 * %venturacalendar_date_event_name% - displays the name of the event on the current day.
