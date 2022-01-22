@@ -9,7 +9,7 @@ public void onEventDay(MonthEventDayEvent event)
 ```
  
 #### [NewDayEvent](https://github.com/M0diis/VenturaCalendar/blob/main/src/main/java/me/M0dii/venturacalendar/base/events/NewDayEvent.java)
-Event is called on every new day at 00:00.
+Event is called on every new day at 00:00. (0 day ticks)
 ```java
 @EventHandler
 public void onNewDay(NewDayEvent event)
