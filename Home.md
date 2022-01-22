@@ -11,3 +11,8 @@ Installation is pretty straightforward. There are just few things to keep in min
 ## [Configuration](https://github.com/M0diis/VenturaCalendar/wiki/Configuration)
 
 VenturaCalendar uses YAML file syntax for to keep settings clean and easy for the human eye to review. Click the section to learn how to manage and edit the config files to your needs.
+
+
+## [API](https://github.com/M0diis/VenturaCalendar/wiki/API)
+
+Currently there are 5 events that are fired upon certain actions. Read more on the wiki page.
