@@ -82,22 +82,13 @@ This is the main configuration file. You can control all settings within this fi
 The files will be located in the `/server_directory/plugins/VenturaCalendar/` directory.
 
 ```yaml
-# VenturaCalendar
+## VenturaCalendar
 ## by M0dii
-#
-# fade-in, stay and fade-out are defined in ticks
-# 20 ticks = 1 second
-#
-# If redeemable months are disabled, you will be able to redeem
-# on all days and months.
-# If you don't want to give any rewards - leave the commands empty.
-#
-# The defined days are inclusive.
 rewards:
   enabled: true
-  timesystem: "default"
   commands:
     - '[CONSOLE] give %player% diamond 1'
+  #  - '[PLAYER] this will be executed by player'
   redeemable-months:
     enabled: true
     January: '1-7'
@@ -126,6 +117,43 @@ messages:
   player-only: 'Calendar cannot be opened in the console.'
   no-permission: '&4You do not have permission to do that!'
   config-reloaded: '&aConfig reloaded.'
+  real-time-set: '&aCannot edit time in real time mode.'
+
+translations:
+  # These are translations for the real-time calendar.
+  real-time:
+    # Day names must be exactly from Monday to Sunday and
+    # in the same order.
+    # Same goes for month names. Names must be from January to December in the exact order.
+    day-names:
+      - 'Monday'
+      - 'Tuesday'
+      - 'Wednesday'
+      - 'Thursday'
+      - 'Friday'
+      - 'Saturday'
+      - 'Sunday'
+    month-names:
+      - 'January'
+      - 'February'
+      - 'March'
+      - 'April'
+      - 'May'
+      - 'June'
+      - 'July'
+      - 'August'
+      - 'September'
+      - 'October'
+      - 'November'
+      - 'December'
+    # These are the names for seasons.
+    # From January to March is Winter, from April to June is Spring,
+    # from July to September is Summer and from October to December is Autumn.
+    season-names:
+      - 'Spring'
+      - 'Summer'
+      - 'Autumn'
+      - 'Winter'
 
 debug: false
 update-check: true
@@ -191,23 +219,35 @@ This config is used to configure the timesystems, time, such as seconds, hours, 
 
 Here you can set up different time-systems.  
 The time-system time will be used by specified world name.  
-If set to "current" it will use the current world the player is in.
+If set to "current" it will use the current world the player is in.  
+If you don't want players with '/time set 0' command to accidentally reset the time - create a new world and set its name there.
 
-If you want to use real-life calendar:
-- make sure the months and their days are equal to real life ones
-- set `starting-year: 1970`
-- set `ticks-per-second: 20`
-- set `seconds-per-minute: 60`
-- set `minutes-per-hour: 60`
+If you enable real-time calendar, non-real-time options, such as `ticks-per-second`, `ticks-per-minute` will be ignored.
 
 ```yaml
+## VenturaCalendar
+## by M0dii
+#
+# Here you can set up your time-system.
 main-time-system:
-  world-name: 'world'
   real-time:
     enabled: false
-    # If set to false, real-time will use local machine time
-    use-time-zone: false
-    time-zone: 'Europe/Germany'
+    offsets:
+      second: 0
+      minute: 0
+      hour: 0
+      day: 0
+      week: 0
+      month: 0
+      year: 0
+    # If set to true, first day in calendar will show up as "Sunday".
+    first-day-sunday: false
+    # If sync is enabled, in-game time will be synced with real-time.
+    # This means if it's noon, it will be noon in-game.
+    # This will also set DO_DAYLIGHT_CYCLE gamerule to false in all worlds.
+    # It regulates the world time ticks (which you can find with '/time query daytime')
+    # with equation 'ticks = (24000 - currentHour * 1000 + currentMinutes * 1000 / 60)'.
+    sync: true
   ticks-per-second: 20
   seconds-per-minute: 5
   minutes-per-hour: 10
@@ -215,8 +255,8 @@ main-time-system:
   days-per-week: 7
   months-per-year: 12
   # You can set the time offsets here.
-  # Example:
-  # If the world is new (time = 0), you can off-set the month by 1
+  # For example:
+  # If the world is new (world time = 0), you can off-set the month by 1
   # and the calendar will start from the second month as if one month has passed.
   month-offset: 0
   week-offset: 0
